@@ -3,9 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Vianca & Brayan ❤️</title>
+    <title>Para Vianca — De Brayan ✨</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+
+        :root {
+            --bg-dark: #1a0b14;
+            --card-bg: rgba(38, 16, 29, 0.88);
+            --rose-gold: #f4a2b8;
+            --accent-pink: #ff4d8d;
+            --gold: #f7d08a;
+            --text-light: #fdf2f6;
+            --text-muted: #d8b4c4;
+        }
 
         * {
             margin: 0;
@@ -15,225 +25,294 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fad0c4 100%);
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #3b1229 0%, #1a0b14 65%, #0f050b 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #4a154b;
-            padding: 15px;
+            color: var(--text-light);
+            padding: 16px;
             overflow-x: hidden;
+            position: relative;
         }
 
+        /* Fondo de estrellas / destellos */
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 20% 30%, rgba(247, 208, 138, 0.6), transparent),
+                radial-gradient(1px 1px at 70% 20%, rgba(255, 255, 255, 0.5), transparent),
+                radial-gradient(1.5px 1.5px at 40% 80%, rgba(244, 162, 184, 0.6), transparent),
+                radial-gradient(1px 1px at 85% 65%, rgba(247, 208, 138, 0.5), transparent);
+            background-size: 250px 250px;
+            animation: twinkle 6s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Pantalla de Bienvenida */
         #welcome-overlay {
             position: fixed;
             inset: 0;
-            background: linear-gradient(135deg, #c9184a 0%, #ff758c 100%);
+            background: radial-gradient(circle at center, #381026 0%, #12060d 100%);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 1000;
-            color: white;
             text-align: center;
-            padding: 24px;
-            transition: opacity 0.7s ease, visibility 0.7s ease;
+            padding: 28px;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+        }
+
+        .envelope-icon {
+            font-size: 3.2rem;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 141, 0.6));
+            animation: floatSlow 3s ease-in-out infinite;
         }
 
         #welcome-overlay h1 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 3.4rem;
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            color: var(--gold);
+            font-weight: 400;
             margin-bottom: 10px;
-            animation: pulse 2s infinite;
+            text-shadow: 0 4px 20px rgba(247, 208, 138, 0.35);
         }
 
         .start-btn {
-            background: white;
-            color: #c9184a;
-            border: none;
-            padding: 16px 34px;
-            font-size: 1.05rem;
-            font-weight: 600;
+            background: linear-gradient(135deg, #ff4d8d 0%, #c9184a 100%);
+            color: white;
+            border: 1px solid rgba(247, 208, 138, 0.5);
+            padding: 16px 36px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
             border-radius: 50px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 10px 30px rgba(255, 77, 141, 0.4);
             cursor: pointer;
-            margin-top: 20px;
+            margin-top: 24px;
+            transition: transform 0.2s;
         }
 
+        .start-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Barra de música superior */
         .music-bar {
             position: fixed;
-            top: 12px;
+            top: 14px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(255, 255, 255, 0.94);
-            border: 1.5px solid #ff758c;
+            background: rgba(38, 16, 29, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(247, 208, 138, 0.35);
             border-radius: 999px;
-            padding: 6px 14px;
+            padding: 7px 16px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 0.8rem;
-            color: #a61e4d;
+            gap: 12px;
+            font-size: 0.78rem;
+            color: var(--gold);
             z-index: 999;
-            box-shadow: 0 6px 18px rgba(166, 30, 77, 0.18);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
         }
 
         .music-bar button {
-            background: #d6336c;
+            background: var(--accent-pink);
             color: white;
             border: none;
             border-radius: 999px;
             padding: 4px 12px;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
         }
 
+        /* Tarjeta Principal */
         .app-card {
-            background: rgba(255, 255, 255, 0.93);
-            backdrop-filter: blur(12px);
-            border-radius: 30px;
-            padding: 30px 22px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(247, 208, 138, 0.25);
+            border-radius: 28px;
+            padding: 32px 22px;
             max-width: 440px;
             width: 100%;
-            box-shadow: 0 20px 40px rgba(166, 30, 77, 0.25);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(255, 77, 141, 0.08);
             text-align: center;
             position: relative;
             z-index: 10;
-            margin: 56px 0 20px;
+            margin: 54px 0 20px;
         }
 
         .badge-couple {
             display: inline-block;
-            background: #fff0f6;
-            color: #c9184a;
-            font-size: 0.78rem;
-            font-weight: 600;
+            border: 1px solid rgba(247, 208, 138, 0.4);
+            background: rgba(247, 208, 138, 0.08);
+            color: var(--gold);
+            font-size: 0.74rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
             padding: 5px 14px;
             border-radius: 999px;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
 
         h2 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2.5rem;
-            color: #d6336c;
-            margin-bottom: 8px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: var(--rose-gold);
+            font-weight: 400;
+            margin-bottom: 10px;
         }
 
         p {
-            font-size: 0.93rem;
-            line-height: 1.6;
-            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text-muted);
             margin-bottom: 16px;
         }
 
+        /* Contador */
         .timer-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            margin: 18px 0;
+            margin: 20px 0;
         }
 
         .time-box {
-            background: #fff0f6;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(244, 162, 184, 0.25);
             padding: 12px 4px;
-            border-radius: 15px;
-            border: 1px solid #ffdeeb;
+            border-radius: 16px;
         }
 
         .time-box span {
             display: block;
-            font-size: 1.35rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
             font-weight: 700;
-            color: #d6336c;
+            color: var(--gold);
         }
 
         .time-box small {
-            font-size: 0.68rem;
-            color: #862e9c;
+            font-size: 0.65rem;
+            color: var(--rose-gold);
+            letter-spacing: 0.8px;
             text-transform: uppercase;
         }
 
-        .timeline-item {
-            background: #fff8fa;
-            border-left: 4px solid #ff6b6b;
-            padding: 14px;
-            border-radius: 12px;
+        /* Cajas de Poemas y Versos */
+        .poem-card {
+            background: linear-gradient(145deg, rgba(255, 77, 141, 0.09), rgba(247, 208, 138, 0.05));
+            border-left: 3px solid var(--gold);
+            border-radius: 16px;
+            padding: 18px 16px;
             text-align: left;
-            margin-bottom: 12px;
-        }
-
-        .timeline-item h4 {
-            color: #d6336c;
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-        }
-
-        .timeline-item p {
-            font-size: 0.84rem;
-            margin-bottom: 0;
-        }
-
-        .letter-box {
-            background: #fff9fb;
-            border: 1px solid #ffd6e7;
-            border-radius: 18px;
-            padding: 18px;
-            text-align: left;
-            font-size: 0.9rem;
-            line-height: 1.65;
-            color: #4a154b;
             margin-bottom: 14px;
         }
 
-        .reason-display {
-            background: linear-gradient(135deg, #fff0f6 0%, #ffe3e3 100%);
-            padding: 20px;
-            border-radius: 18px;
-            min-height: 92px;
+        .poem-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .poem-verse {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.12rem;
+            line-height: 1.65;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        /* Caja de Elogios / Versos aleatorios */
+        .verse-spotlight {
+            background: rgba(15, 5, 11, 0.55);
+            border: 1px solid rgba(247, 208, 138, 0.35);
+            border-radius: 20px;
+            padding: 22px 18px;
+            min-height: 125px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-style: italic;
-            font-weight: 600;
-            color: #a61e4d;
-            margin: 14px 0;
-            border: 1px dashed #d6336c;
+            margin: 16px 0;
         }
 
+        .verse-spotlight p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.22rem;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+
+        .verse-tag {
+            font-size: 0.7rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Botones */
         .btn {
-            background: linear-gradient(45deg, #d6336c, #ff6b6b);
+            background: linear-gradient(135deg, #ff4d8d 0%, #c9184a 100%);
             color: white;
             border: none;
-            padding: 14px 24px;
-            font-size: 0.94rem;
-            font-weight: 600;
+            padding: 14px 22px;
+            font-size: 0.9rem;
+            font-weight: 500;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 6px 15px rgba(214, 51, 108, 0.3);
+            box-shadow: 0 8px 20px rgba(201, 24, 74, 0.35);
             margin: 6px 0;
             width: 100%;
+            transition: transform 0.2s;
         }
 
-        .btn-secondary {
-            background: #f1f3f5;
-            color: #495057;
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(247, 208, 138, 0.45);
+            color: var(--gold);
             box-shadow: none;
-            width: auto;
-            padding: 10px 20px;
-            font-size: 0.84rem;
-            margin-right: 6px;
+        }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 18px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 8px;
         }
 
         .btn-no {
-            background: #adb5bd;
-            color: white;
-            border: none;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 50px;
             padding: 12px 24px;
-            font-weight: 600;
+            font-size: 0.88rem;
             cursor: pointer;
             transition: transform 0.2s ease;
         }
@@ -246,19 +325,19 @@
             display: flex;
             justify-content: center;
             gap: 8px;
-            margin-top: 18px;
+            margin-top: 20px;
         }
 
         .dot {
-            width: 9px;
-            height: 9px;
-            background: #ffc9c9;
+            width: 8px;
+            height: 8px;
+            background: rgba(244, 162, 184, 0.25);
             border-radius: 50%;
             transition: all 0.3s;
         }
 
         .dot.active {
-            background: #d6336c;
+            background: var(--gold);
             width: 24px;
             border-radius: 10px;
         }
@@ -266,48 +345,50 @@
         .floating-heart {
             position: fixed;
             bottom: -20px;
-            font-size: 22px;
-            animation: floatUp 4.5s linear forwards;
-            z-index: 1;
+            font-size: 18px;
+            animation: floatUp 5s linear forwards;
+            z-index: 2;
             pointer-events: none;
         }
 
         @keyframes floatUp {
-            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+            0% { transform: translateY(0) scale(0.8); opacity: 0.9; }
+            100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
     </style>
 </head>
 <body>
 
-    <audio id="bgMusic" loop preload="metadata">
-        <source src="https://cdn.pixabay.com/download/audio/2022/02/07/audio_182201507b.mp3?filename=romantic-piano-111608.mp3" type="audio/mpeg">
-    </audio>
+    <div class="stars"></div>
 
+    <!-- Barra de música -->
     <div class="music-bar hidden" id="musicBar">
-        <span id="musicStatus">🎵 Piano romántico</span>
+        <span id="musicStatus">🎹 Melodía para Vianca</span>
         <button type="button" id="musicBtn" onclick="toggleMusic()">Pausar</button>
     </div>
 
+    <!-- Pantalla inicial -->
     <div id="welcome-overlay">
-        <div style="font-size: 0.9rem; opacity: 0.95; margin-bottom: 6px;">De Brayan para Vianca</div>
-        <h1>Hola, Vianca ❤️</h1>
-        <p style="color: white; max-width: 300px;">Empezamos el 01-08-2026 y quería dejarte esta app con música y recuerdos.</p>
-        <button class="start-btn" onclick="startExperience()">Abrir mi regalo ✨</button>
+        <div class="envelope-icon">💌</div>
+        <div style="font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rose-gold); margin-bottom: 6px;">Escrito por Brayan</div>
+        <h1>Para Vianca</h1>
+        <p style="max-width: 310px; color: var(--text-muted);">Sube un poco el volumen. Guardé aquí unos versos sobre tus ojos, tu mente brillante y lo mucho que significas para mí.</p>
+        <button class="start-btn" onclick="startExperience()">Abrir carta y música ✨</button>
     </div>
 
+    <!-- Contenedor Principal -->
     <div class="app-card">
-        <div class="badge-couple">Vianca &amp; Brayan · Desde 01/08/2026</div>
+        <div class="badge-couple">Vianca &amp; Brayan · 01 · 08 · 2026</div>
 
-        <!-- SECCIÓN 1: Contador -->
+        <!-- SECCIÓN 1: Contador Poético -->
         <div id="sec1">
-            <h2>Nuestra Historia</h2>
-            <p>Vianca, este contador marca exactamente cuánto llevamos compartiendo desde que empezamos.</p>
+            <h2>Nuestro Tiempo</h2>
+            <p>Desde aquel 1 de agosto de 2026, el reloj no solo mide horas: mide cada vez que me pierdo en tu mirada.</p>
 
             <div class="timer-grid">
                 <div class="time-box"><span id="days">0</span><small>Días</small></div>
@@ -316,73 +397,98 @@
                 <div class="time-box"><span id="seconds">0</span><small>Seg</small></div>
             </div>
 
-            <p style="font-size: 0.85rem; font-style: italic;">"Elegirte todos los días es lo mejor que ha hecho Brayan."</p>
-            <button class="btn" onclick="goToSection(2)">Ver carta de Brayan 💌</button>
+            <div class="poem-card" style="margin-top: 16px;">
+                <p class="poem-verse">
+                    "No fue casualidad encontrarte,<br>
+                    fue el destino poniéndome enfrente<br>
+                    a la mujer más linda e inteligente."
+                </p>
+            </div>
+
+            <button class="btn" onclick="goToSection(2)">Leer poemas para ti 📜</button>
         </div>
 
-        <!-- SECCIÓN 2: Carta de Brayan -->
+        <!-- SECCIÓN 2: Poemas dedicados a sus ojos, inteligencia y belleza -->
         <div id="sec2" class="hidden">
-            <h2>De Brayan para ti</h2>
-            <div class="letter-box" id="letterText">
-                Mi amor Vianca,<br><br>
-                Desde el 1 de agosto de 2026 todo se siente más bonito. Gracias por tu paciencia, por tus risas y por hacer que cada día tenga un motivo extra para sonreír.<br><br>
-                Con todo mi cariño,<br>
-                <strong>Brayan</strong> ❤️
+            <h2>Versos para Vianca</h2>
+
+            <div class="poem-card">
+                <h4>I. El universo en tus ojos</h4>
+                <p class="poem-verse">
+                    Tienen tus ojos un brillo tan claro,<br>
+                    que cuando miras detienes el ruido;<br>
+                    en su reflejo encuentro mi amparo,<br>
+                    y en cada parpadeo me siento querido.
+                </p>
             </div>
-            <button class="btn" onclick="copyLoveNote()">Copiar dedicatoria para WhatsApp 📋</button>
-            <div style="margin-top: 8px;">
-                <button class="btn-secondary" onclick="goToSection(1)">⬅️ Atrás</button>
-                <button class="btn-secondary" style="background:#ffe3e3; color:#c9184a;" onclick="goToSection(3)">Momentos ➡️</button>
+
+            <div class="poem-card">
+                <h4>II. Tu mente y tu esencia</h4>
+                <p class="poem-verse">
+                    No es solo lo linda que luces al verte,<br>
+                    es esa inteligencia con la que hablas y piensas;<br>
+                    admiro tu fuerza, tu luz y tu mente,<br>
+                    que hacen pequeñas mis dudas inmensas.
+                </p>
             </div>
+
+            <button class="btn" onclick="goToSection(3)">Más versos sobre ti ✨</button>
+            <button class="btn-nav" onclick="goToSection(1)">⬅️ Volver al inicio</button>
         </div>
 
-        <!-- SECCIÓN 3: Momentos -->
+        <!-- SECCIÓN 3: Versos interactivos -->
         <div id="sec3" class="hidden">
-            <h2>Nuestros momentos</h2>
-            <div class="timeline-item">
-                <h4>📅 01 de agosto de 2026</h4>
-                <p>El inicio oficial de esta historia entre Vianca y Brayan.</p>
+            <h2>Lo que admiro de ti</h2>
+            <p>Cada vez que toques el botón, descubrirás un verso nuevo que Brayan pensó para ti:</p>
+
+            <div class="verse-spotlight">
+                <p id="verseText">"Tus ojos tienen esa magia tranquila que hace que todo a mi alrededor tenga sentido."</p>
+                <span class="verse-tag" id="verseCategory">✦ Tu mirada</span>
             </div>
-            <div class="timeline-item">
-                <h4>💬 Nuestras charlas</h4>
-                <p>De esos mensajes que empiezan con un "hola" y terminan sacándonos carcajadas.</p>
-            </div>
-            <div class="timeline-item">
-                <h4>🌹 Lo que viene</h4>
-                <p>Más citas, más fotos y muchísimos recuerdos por cumplir.</p>
-            </div>
-            <button class="btn" onclick="goToSection(4)">Razones por las que te amo 💕</button>
-            <button class="btn-secondary" onclick="goToSection(2)">⬅️ Atrás</button>
+
+            <button class="btn" onclick="nextVerse()">Otro verso para Vianca 💖</button>
+            <button class="btn btn-outline" onclick="goToSection(4)">Carta final de Brayan 💌</button>
+            <br>
+            <button class="btn-nav" onclick="goToSection(2)">⬅️ Atrás</button>
         </div>
 
-        <!-- SECCIÓN 4: Razones -->
+        <!-- SECCIÓN 4: Carta personal + Copiar -->
         <div id="sec4" class="hidden">
-            <h2>¿Por qué te amo?</h2>
-            <p>Toca el botón para leer lo que Brayan más admira de ti:</p>
-            <div class="reason-display" id="reasonBox">
-                "Porque desde el 01-08-2026 eres mi lugar favorito."
+            <h2>De Brayan para ti</h2>
+            <div class="poem-card">
+                <p class="poem-verse" style="font-style: normal; font-size: 1.05rem;">
+                    Querida Vianca,<br><br>
+                    Quería hacerte algo distinto a un mensaje común, porque tú tampoco eres alguien común. Desde el <strong>01-08-2026</strong> me enamora ver lo inteligente que eres, cómo resuelves todo con tanta gracia, lo preciosa que te ves cuando sonríes y esa forma única en la que tus ojos iluminan cualquier lugar.<br><br>
+                    Gracias por ser tú. Con todo mi amor,<br>
+                    <strong style="color: var(--gold);">Brayan</strong> ✨
+                </p>
             </div>
-            <button class="btn" onclick="showNewReason()">Ver otra razón 💖</button>
-            <button class="btn" style="background: linear-gradient(45deg, #862e9c, #d6336c);" onclick="goToSection(5)">Tengo una pregunta... ✨</button>
-            <button class="btn-secondary" onclick="goToSection(3)">⬅️ Atrás</button>
+
+            <button class="btn btn-outline" onclick="copyPoem()">Copiar poema para WhatsApp 📋</button>
+            <button class="btn" onclick="goToSection(5)">Una última pregunta... 🌹</button>
+            <button class="btn-nav" onclick="goToSection(3)">⬅️ Atrás</button>
         </div>
 
-        <!-- SECCIÓN 5: Pregunta final -->
+        <!-- SECCIÓN 5: Propuesta -->
         <div id="sec5" class="hidden">
             <h2>Vianca...</h2>
-            <p>Brayan quiere saber algo: ¿aceptas nuestra próxima cita para celebrar este tiempo juntos?</p>
-            <div style="margin-top: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-                <button class="btn" style="width: auto; padding: 13px 30px;" onclick="acceptProposal()">¡Sí, claro! 😍</button>
+            <p>Después de estos versos, Brayan solo quiere invitarte a seguir escribiendo nuestra historia juntos.</p>
+            <p style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-style: italic;">
+                ¿Me concedes nuestra próxima cita para mirarte a los ojos de cerca?
+            </p>
+
+            <div style="margin-top: 22px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                <button class="btn" style="width: auto; padding: 14px 32px;" onclick="acceptProposal()">¡Sí, acepto! 😍</button>
                 <button class="btn-no" id="noBtn" ontouchstart="dodgeButton()" onclick="dodgeButton()">No</button>
             </div>
         </div>
 
         <!-- SECCIÓN 6: Final -->
         <div id="sec6" class="hidden">
-            <h2>¡Te amo, Vianca! 🥰</h2>
-            <p>Gracias por decir que sí. Brayan ya está pensando en el plan.</p>
-            <div style="font-size: 3.6rem; margin: 14px 0;">❤️🌹✨</div>
-            <p style="font-size: 0.84rem; color: #862e9c;">Mándale captura a Brayan por WhatsApp.</p>
+            <h2>¡Eres mi poesía favorita! 🥰</h2>
+            <p>Gracias por decir que sí, Vianca. Prepárate porque Brayan ya está planeando algo tan especial como tú.</p>
+            <div style="font-size: 3.4rem; margin: 16px 0;">✨🌹💖</div>
+            <p style="font-size: 0.82rem; color: var(--gold);">Tómale captura a esta pantalla y envíasela a Brayan.</p>
         </div>
 
         <div class="nav-dots" id="dotsContainer">
@@ -395,53 +501,141 @@
     </div>
 
     <script>
-        // Fecha de inicio: 01 de agosto de 2026
+        // Fecha oficial: 01 de agosto de 2026
         const fechaInicio = new Date("2026-08-01T00:00:00");
 
-        const razones = [
-            "Porque desde el 01-08-2026 haces mis días más ligeros.",
-            "Por tu sonrisa, que siempre me desarma.",
-            "Porque hablar contigo es el mejor cierre del día.",
-            "Por la forma tan linda en que me acompañas.",
-            "Porque me enorgullece presumir que eres mi novia.",
-            "Por cada plan simple que contigo se vuelve especial."
+        // Versos personalizados para Vianca
+        const versosVianca = [
+            {
+                texto: "Tus ojos tienen esa magia tranquila que hace que todo a mi alrededor tenga sentido.",
+                categoria: "✦ Tus ojos"
+            },
+            {
+                texto: "Admiro tu inteligencia: la forma en que piensas, hablas y entiendes el mundo te hace irresistible.",
+                categoria: "✦ Tu inteligencia"
+            },
+            {
+                texto: "Eres tan linda por fuera como brillante por dentro; una combinación que no existe en nadie más.",
+                categoria: "✦ Tu esencia"
+            },
+            {
+                texto: "Cuando me miras, siento que hasta el día más gris encuentra su propia luz.",
+                categoria: "✦ Tu mirada"
+            },
+            {
+                texto: "Desde el 01-08-2026 descubrí que mi lugar favorito no es un sitio, es cualquier conversación contigo.",
+                categoria: "✦ Nosotros"
+            },
+            {
+                texto: "Me encanta escucharte hablar de tus ideas; tu mente es uno de los paisajes más bonitos que conozco.",
+                categoria: "✦ Tu mente brillante"
+            }
         ];
 
-        const music = document.getElementById("bgMusic");
+        // ============================================================
+        // SINTETIZADOR DE PIANO ROMÁNTICO INTEGRADO (100% COMPATIBLE MÓVIL)
+        // ============================================================
+        let audioCtx = null;
         let isPlaying = false;
+        let melodyTimer = null;
+        let noteIndex = 0;
+
+        // Melodía suave en escala romántica (frecuencias en Hz)
+        const melodyNotes = [
+            261.63, 329.63, 392.00, 493.88, // Cmaj7
+            523.25, 493.88, 392.00, 329.63,
+            220.00, 261.63, 329.63, 392.00, // Am7
+            440.00, 392.00, 329.63, 261.63,
+            174.61, 220.00, 261.63, 349.23, // Fmaj7
+            329.63, 293.66, 261.63, 220.00,
+            196.00, 246.94, 293.66, 392.00, // G6
+            349.23, 329.63, 293.66, 246.94
+        ];
+
+        function playPianoNote(freq) {
+            if (!audioCtx || !isPlaying) return;
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = "sine";
+            osc2.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now);
+            osc2.frequency.setValueAtTime(freq * 2, now); // Armónico suave
+
+            const subGain = audioCtx.createGain();
+            subGain.gain.setValueAtTime(0.03, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+            osc.connect(gain);
+            osc2.connect(subGain);
+            subGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc2.start(now);
+            osc.stop(now + 1.85);
+            osc2.stop(now + 1.85);
+        }
+
+        function startMelodyLoop() {
+            if (melodyTimer) clearInterval(melodyTimer);
+            playPianoNote(melodyNotes[noteIndex % melodyNotes.length]);
+            noteIndex++;
+            melodyTimer = setInterval(() => {
+                if (!isPlaying) return;
+                playPianoNote(melodyNotes[noteIndex % melodyNotes.length]);
+                noteIndex++;
+            }, 680);
+        }
 
         function startExperience() {
             const overlay = document.getElementById("welcome-overlay");
             overlay.style.opacity = "0";
-            setTimeout(() => overlay.classList.add("hidden"), 700);
+            setTimeout(() => overlay.classList.add("hidden"), 850);
 
             document.getElementById("musicBar").classList.remove("hidden");
-            music.play().then(() => {
+
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) audioCtx = new AudioContext();
+                if (audioCtx.state === "suspended") audioCtx.resume();
                 isPlaying = true;
-                updateMusicUI();
-            }).catch(() => {
+                startMelodyLoop();
+            } catch (e) {
                 isPlaying = false;
-                updateMusicUI();
-            });
+            }
+            updateMusicUI();
             spawnHearts(14);
         }
 
         function updateMusicUI() {
-            document.getElementById("musicBtn").innerText = isPlaying ? "Pausar" : "Reproducir";
-            document.getElementById("musicStatus").innerText = isPlaying ? "🎵 Sonando" : "🔇 Pausado";
+            document.getElementById("musicBtn").innerText = isPlaying ? "Pausar" : "Sonar";
+            document.getElementById("musicStatus").innerText = isPlaying ? "🎹 Piano sonando" : "🔇 En silencio";
         }
 
         function toggleMusic() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
             if (isPlaying) {
-                music.pause();
                 isPlaying = false;
+                if (melodyTimer) clearInterval(melodyTimer);
             } else {
-                music.play().catch(() => {});
+                if (audioCtx.state === "suspended") audioCtx.resume();
                 isPlaying = true;
+                startMelodyLoop();
             }
             updateMusicUI();
         }
 
+        // Navegación
         function goToSection(num) {
             for (let i = 1; i <= 6; i++) {
                 document.getElementById("sec" + i).classList.add("hidden");
@@ -451,9 +645,10 @@
             const dots = document.querySelectorAll(".dot");
             dots.forEach((dot, idx) => dot.classList.toggle("active", idx === num - 1));
             if (num === 6) document.getElementById("dotsContainer").classList.add("hidden");
-            spawnHearts(7);
+            spawnHearts(6);
         }
 
+        // Contador
         function updateTimer() {
             const diff = Math.max(0, new Date() - fechaInicio);
             document.getElementById("days").innerText = Math.floor(diff / 86400000);
@@ -464,46 +659,48 @@
         setInterval(updateTimer, 1000);
         updateTimer();
 
-        let lastIdx = -1;
-        function showNewReason() {
+        // Versos aleatorios
+        let lastIdx = 0;
+        function nextVerse() {
             let idx;
-            do { idx = Math.floor(Math.random() * razones.length); } while (idx === lastIdx);
+            do { idx = Math.floor(Math.random() * versosVianca.length); } while (idx === lastIdx);
             lastIdx = idx;
-            document.getElementById("reasonBox").innerText = `"${razones[idx]}"`;
+            document.getElementById("verseText").innerText = `"${versosVianca[idx].texto}"`;
+            document.getElementById("verseCategory").innerText = versosVianca[idx].categoria;
             spawnHearts(5);
         }
 
         function dodgeButton() {
             const btn = document.getElementById("noBtn");
-            const x = Math.floor(Math.random() * 180) - 90;
-            const y = Math.floor(Math.random() * 120) - 60;
+            const x = Math.floor(Math.random() * 170) - 85;
+            const y = Math.floor(Math.random() * 110) - 55;
             btn.style.transform = `translate(${x}px, ${y}px)`;
         }
 
         function acceptProposal() {
             goToSection(6);
-            setInterval(() => spawnHearts(6), 380);
+            setInterval(() => spawnHearts(5), 400);
         }
 
-        function copyLoveNote() {
-            const texto = "Vianca, desde el 01-08-2026 eres mi lugar favorito. Te quiere, Brayan ❤️";
+        function copyPoem() {
+            const texto = "Tienen tus ojos un brillo tan claro, que cuando miras detienes el ruido; admiro tu fuerza, tu luz y tu mente, que hacen pequeñas mis dudas inmensas. — De Brayan para Vianca ❤️";
             if (navigator.clipboard) {
-                navigator.clipboard.writeText(texto).then(() => alert("Dedicatoria copiada para WhatsApp"));
+                navigator.clipboard.writeText(texto).then(() => alert("Poema copiado para WhatsApp"));
             } else {
                 alert(texto);
             }
         }
 
         function spawnHearts(count) {
-            const emojis = ["❤️", "💖", "💕", "🌹", "✨"];
+            const emojis = ["✨", "💖", "🌹", "💫", "❤️"];
             for (let i = 0; i < count; i++) {
                 const heart = document.createElement("div");
                 heart.className = "floating-heart";
                 heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-                heart.style.left = Math.random() * 95 + "vw";
-                heart.style.animationDuration = (Math.random() * 2 + 2.5) + "s";
+                heart.style.left = Math.random() * 94 + "vw";
+                heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
                 document.body.appendChild(heart);
-                setTimeout(() => heart.remove(), 4500);
+                setTimeout(() => heart.remove(), 5000);
             }
         }
     </script>
